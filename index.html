@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3d7a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>Gratinata · Portal</title>
+<style>
+:root{--navy:#1f3d7a;--ink:#1b2333;--mut:#6b7587;--bg:#f3f5fa;--line:#dde3ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,#1f3d7a,#2c55a3);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 56px}
+.wrap{max-width:980px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:52px;height:52px;border-radius:14px;box-shadow:0 4px 14px #0004}
+.brand h1{margin:0;font-size:24px;letter-spacing:.2px}
+.brand p{margin:2px 0 0;color:#cfd9f1;font-size:14px}
+main{margin-top:-34px;padding:0 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+a.tile{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 2px 8px #1f3d7a10;transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px #1f3d7a22;outline:0}
+a.tile:active{transform:scale(.98)}
+a.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.ico{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 16%,#fff)}
+.tile h2{margin:0 0 3px;font-size:17px}
+.tile p{margin:0;color:var(--mut);font-size:13.5px}
+.tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.arrow{margin-left:auto;align-self:center;color:#b6bfd0;font-size:20px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><img src="icon.svg" alt=""><div><h1>Gratinata</h1><p id="saludo">Portal de aplicaciones</p></div></div></div></header>
+<main><div class="wrap"><div class="grid" id="grid"></div></div></main>
+<footer>Cada aplicación tiene su propio ingreso.</footer>
+<script>
+/* ===== Edita aquí tus aplicaciones: título, descripción, enlace, ícono y color ===== */
+const APPS=[
+  {t:'Finanzas',d:'Compras por proveedor, ventas, sueldos y gastos fijos. Facturas por foto.',u:'https://ariel612.github.io/Flujos-y-gastos/',i:'💰',c:'#1e8a4c',tag:'Gestión'},
+  {t:'Portal de trabajadores',d:'Liquidaciones y vacaciones del equipo (administración).',u:'https://portal-gratinata.netlify.app/admin',i:'👥',c:'#7a4fd1',tag:'Equipo · Admin'},
+  {t:'Inventario y cierres',d:'Inventario, checklists de cierre y reposición del local.',u:'https://inventario-v2-rho.vercel.app/admin',i:'📦',c:'#e8590c',tag:'Operación · Admin'},
+  {t:'POS Gratinata',d:'Mostrador, mesas, delivery, ventas y reportes.',u:'https://ariel612.github.io/GRATINATA-POS/',i:'🍕',c:'#c0392b',tag:'Ventas'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('grid').innerHTML=APPS.map(a=>`<a class="tile" href="${esc(a.u)}" style="--c:${esc(a.c)}"><div class="ico">${a.i}</div><div><h2>${esc(a.t)}</h2><p>${esc(a.d)}</p><span class="tag">${esc(a.tag||'')}</span></div><span class="arrow">›</span></a>`).join('');
+const h=new Date().getHours();document.getElementById('saludo').textContent=(h<6?'Buenas noches':h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches')+' · Portal de aplicaciones';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
