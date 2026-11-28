@@ -3,48 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1f3d7a">
+<meta name="theme-color" content="#dad9d8">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 <title>Gratinata · Portal</title>
 <style>
-:root{--navy:#1f3d7a;--ink:#1b2333;--mut:#6b7587;--bg:#f3f5fa;--line:#dde3ee}
+@font-face{font-family:"Bodoni Moda";font-weight:400;font-display:swap;src:url(fonts/bodoni-moda-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:600;font-display:swap;src:url(fonts/bodoni-moda-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:700;font-display:swap;src:url(fonts/bodoni-moda-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format("woff2")}
+:root{--ink:#161515;--grey:#dad9d8;--paper:#fff;--mut:#6f6e6c}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
-header{background:linear-gradient(135deg,#1f3d7a,#2c55a3);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 56px}
-.wrap{max-width:980px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:14px}
-.brand img{width:52px;height:52px;border-radius:14px;box-shadow:0 4px 14px #0004}
-.brand h1{margin:0;font-size:24px;letter-spacing:.2px}
-.brand p{margin:2px 0 0;color:#cfd9f1;font-size:14px}
-main{margin-top:-34px;padding:0 16px 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-a.tile{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 2px 8px #1f3d7a10;transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden}
-a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px #1f3d7a22;outline:0}
-a.tile:active{transform:scale(.98)}
-a.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
-.ico{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 16%,#fff)}
-.tile h2{margin:0 0 3px;font-size:17px}
-.tile p{margin:0;color:var(--mut);font-size:13.5px}
-.tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
-.arrow{margin-left:auto;align-self:center;color:#b6bfd0;font-size:20px}
-footer{text-align:center;color:var(--mut);font-size:12px;padding:0 16px 30px}
+html{background:var(--grey)}
+body{margin:0;min-height:100vh;background:var(--grey);color:var(--ink);font:400 16px/1.5 Jost,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;display:flex;flex-direction:column}
+.wrap{max-width:1040px;margin:0 auto;width:100%;padding:0 20px}
+header{text-align:center;padding:calc(56px + env(safe-area-inset-top)) 20px 44px}
+header img{display:block;margin:0 auto;width:min(300px,68vw);height:auto}
+header p{margin:22px 0 0;font-weight:500;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+header .rule{width:44px;height:1px;background:var(--ink);margin:18px auto 0}
+main{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+a.tile{display:flex;flex-direction:column;min-height:210px;background:var(--paper);color:var(--ink);text-decoration:none;padding:24px 24px 20px;border:1px solid var(--ink);transition:background .18s,color .18s,transform .18s}
+a.tile:hover,a.tile:focus-visible{background:var(--ink);color:var(--paper);outline:0;transform:translateY(-3px)}
+a.tile:active{transform:scale(.99)}
+.num{font-family:"Bodoni Moda",Georgia,serif;font-size:15px;letter-spacing:.08em;opacity:.7}
+.tile h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;font-size:27px;line-height:1.08;letter-spacing:.015em;text-transform:uppercase;margin:14px 0 8px}
+.tile p{margin:0;font-size:15px;color:var(--mut);transition:color .18s}
+a.tile:hover p,a.tile:focus-visible p{color:#cfcdcb}
+.foot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.foot b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;letter-spacing:0;transition:transform .18s}
+a.tile:hover .foot b{transform:translate(3px,-3px)}
+footer{text-align:center;padding:44px 20px calc(36px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:520px){a.tile{min-height:180px}.tile h2{font-size:24px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img src="icon.svg" alt=""><div><h1>Gratinata</h1><p id="saludo">Portal de aplicaciones</p></div></div></div></header>
+<header><img src="img/logo-negro.png" alt="Gratinata"><p id="saludo">Portal de aplicaciones</p><div class="rule"></div></header>
 <main><div class="wrap"><div class="grid" id="grid"></div></div></main>
-<footer>Cada aplicación tiene su propio ingreso.</footer>
+<footer>Cada aplicación tiene su propio ingreso</footer>
 <script>
-/* ===== Edita aquí tus aplicaciones: título, descripción, enlace, ícono y color ===== */
+/* ===== Edita aquí tus aplicaciones: título, descripción, enlace y etiqueta ===== */
 const APPS=[
-  {t:'Finanzas',d:'Compras por proveedor, ventas, sueldos y gastos fijos. Facturas por foto.',u:'https://ariel612.github.io/Flujos-y-gastos/',i:'💰',c:'#1e8a4c',tag:'Gestión'},
-  {t:'Portal de trabajadores',d:'Liquidaciones y vacaciones del equipo (administración).',u:'https://portal-gratinata.netlify.app/admin',i:'👥',c:'#7a4fd1',tag:'Equipo · Admin'},
-  {t:'Inventario y cierres',d:'Inventario, checklists de cierre y reposición del local.',u:'https://inventario-v2-rho.vercel.app/admin',i:'📦',c:'#e8590c',tag:'Operación · Admin'},
-  {t:'POS Gratinata',d:'Mostrador, mesas, delivery, ventas y reportes.',u:'https://ariel612.github.io/GRATINATA-POS/',i:'🍕',c:'#c0392b',tag:'Ventas'}
+  {t:'Finanzas',d:'Compras por proveedor, ventas, sueldos y gastos fijos. Facturas por foto.',u:'https://ariel612.github.io/Flujos-y-gastos/',tag:'Gestión'},
+  {t:'Portal de trabajadores',d:'Liquidaciones y vacaciones del equipo (administración).',u:'https://portal-gratinata.netlify.app/admin',tag:'Equipo · Admin'},
+  {t:'Inventario y cierres',d:'Inventario, checklists de cierre y reposición del local.',u:'https://inventario-v2-rho.vercel.app/admin',tag:'Operación · Admin'},
+  {t:'POS',d:'Mostrador, mesas, delivery, ventas y reportes.',u:'https://ariel612.github.io/GRATINATA-POS/',tag:'Ventas'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('grid').innerHTML=APPS.map(a=>`<a class="tile" href="${esc(a.u)}" style="--c:${esc(a.c)}"><div class="ico">${a.i}</div><div><h2>${esc(a.t)}</h2><p>${esc(a.d)}</p><span class="tag">${esc(a.tag||'')}</span></div><span class="arrow">›</span></a>`).join('');
+document.getElementById('grid').innerHTML=APPS.map((a,i)=>`<a class="tile" href="${esc(a.u)}"><span class="num">${String(i+1).padStart(2,'0')}</span><h2>${esc(a.t)}</h2><p>${esc(a.d)}</p><div class="foot"><span>${esc(a.tag||'')}</span><b>↗</b></div></a>`).join('');
 const h=new Date().getHours();document.getElementById('saludo').textContent=(h<6?'Buenas noches':h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches')+' · Portal de aplicaciones';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
